@@ -13,6 +13,10 @@ let canvas;
 //let div;
 let currFont;
 
+let config = {
+    displayText: false
+}
+
 function setup() {
     canvas = createCanvas(100 * scale, 100 * scale);
     // div = createDiv(vinylNb)
@@ -78,17 +82,22 @@ function draw() {
     drawLines(vinylNb);
     console.log(('000' + (vinylNb - startVinylNb)).substr(-3) + "/100");
     vinylNb++;
-    let textToDisplay = ('000' + (vinylNb - startVinylNb)).substr(-3) + "/100";
-    strokeWeight(1);
-    var w = textWidth("hello");
-    fill(255);
-    rect(300, -25, 200, 50);
-    fill(0);
-    text(textToDisplay, 300, -50, 200, 100);
+    // Display text
+    if (config.displayText) {
+        let textToDisplay = ('000' + (vinylNb - startVinylNb)).substr(-3) + "/100";
+        strokeWeight(1);
+        var w = textWidth("hello");
+        fill(255);
+        rect(300, -25, 200, 50);
+        fill(0);
+        text(textToDisplay, 300, -50, 200, 100);
+    }
+
     //var bbox = font.textBounds(textToDisplay, 0, 0, 18);
     //text(('000' + (vinylNb - startVinylNb)).substr(-3) + "/100", 100, 0);
-    //saveCanvas(canvas, ('000' + (vinylNb - startVinylNb)).substr(-3), "png");
-    if (vinylNb >= (10 + startVinylNb)) {
+
+    saveCanvas(canvas, '01_' + ('000' + (vinylNb - startVinylNb)).substr(-3), "png");
+    if (vinylNb >= (1 + startVinylNb)) {
         noLoop();
     }
 }
